@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LCT Modern Outliner - User Guide</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --ink: #1d1f24; --muted: #5b6070; --line: #d9dce3; --accent: #2f6fd6; --panel: #f4f5f8; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.45; margin: 0; background: #fff; }
+  h1 { font-size: 22pt; margin: 0 0 2mm; letter-spacing: -0.3px; }
+  h2 { font-size: 13.5pt; margin: 9mm 0 2.5mm; padding-bottom: 1.5mm; border-bottom: 1.5px solid var(--line); break-after: avoid; }
+  h3 { font-size: 11pt; margin: 5mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 4mm; break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 1.8mm 2.2mm; border-bottom: 1px solid var(--line); }
+  th { background: var(--panel); font-weight: 600; font-size: 9.5pt; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  table.wrap td:first-child { white-space: normal; width: 34%; }
+  kbd { font-family: Consolas, monospace; font-size: 9pt; background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 1.2mm; white-space: nowrap; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: var(--panel); padding: 0 1mm; border-radius: 2px; }
+  .cover { display: flex; gap: 8mm; align-items: center; margin-bottom: 4mm; }
+  .sub { color: var(--muted); font-size: 11pt; margin: 0; }
+  .meta { color: var(--muted); font-size: 9pt; margin-top: 2mm; }
+  .note { background: var(--panel); border-left: 3px solid var(--accent); padding: 2.5mm 3.5mm; margin: 2mm 0 4mm; break-inside: avoid; }
+  .figure { display: flex; gap: 6mm; align-items: center; margin: 2mm 0 4mm; break-inside: avoid; }
+  .figure svg { flex: none; }
+  .legend { font-size: 9.5pt; }
+  .legend div { margin-bottom: 1.2mm; }
+  .page-break { break-before: page; }
+  footer { color: var(--muted); font-size: 8.5pt; margin-top: 3mm; border-top: 1px solid var(--line); padding-top: 1.5mm; break-before: avoid; }
+  @media screen { body { max-width: 210mm; margin: 0 auto; padding: 10mm 6mm 16mm; } }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <svg width="70" height="70" viewBox="0 0 20 20" aria-hidden="true">
+    <rect width="20" height="20" rx="3" fill="#26282e"/>
+    <g fill="white">
+      <rect x="3" y="3.5" width="9" height="2.4" rx="0.6"/>
+      <rect x="6.5" y="8.8" width="9.5" height="2.4" rx="0.6"/>
+      <rect x="6.5" y="14.1" width="9.5" height="2.4" rx="0.6"/>
+      <rect x="4.2" y="5.9" width="1" height="9.4"/>
+      <rect x="4.2" y="9.5" width="2.3" height="1"/>
+      <rect x="4.2" y="14.8" width="2.3" height="1"/>
+    </g>
+  </svg>
+  <div>
+    <h1>LCT Modern Outliner</h1>
+    <p class="sub">A free-order hierarchy for the Unreal Engine World Outliner, with real parenting by drag and drop.</p>
+    <p class="meta">Version 1.01.01 &middot; Unreal Engine 5.8 and 5.9 &middot; Windows 64-bit &middot; LudiCrows Tech</p>
+  </div>
+</div>
+
+<h2>Overview</h2>
+<p>LCT Modern Outliner replaces the World Outliner with a hierarchy you arrange by hand. Actors and folders keep the order you give them, can be dragged above, below or into each other, and dropping an actor onto another one attaches it for real, keeping its place in the world.</p>
+<ul>
+  <li>Free order of actors and folders, saved in the map and shared with everyone who opens it.</li>
+  <li>Real attachment with the world transform kept, including sockets.</li>
+  <li>Empty actors as parents and groups, created in one click.</li>
+  <li>Duplicate, copy, cut, paste, delete and hide that act on whole hierarchies; duplicates appear in place.</li>
+  <li>Blueprints from whole hierarchies, by drag and drop onto the Content Browser, and Blueprint instances unpacked back into actors.</li>
+  <li>Eye, deactivate and lock columns, remembered per map without touching the map file.</li>
+  <li>Compact rows, colored Blueprint instances and a selection outline that covers the children.</li>
+</ul>
+<p>Every behavior described here has an option in the plugin settings, so each one can be turned off to get the standard editor behavior back.</p>
+
+<h2>Installation</h2>
+<ul>
+  <li>Close the Unreal Editor.</li>
+  <li>Copy the <code>LCTModernOutliner</code> folder from the archive into the <code>Plugins</code> folder of your project (create it next to the <code>.uproject</code> file if it does not exist).</li>
+  <li>Open the project. The plugin is enabled by default; you can find it in <b>Edit &gt; Plugins</b> under the <b>LCT</b> category.</li>
+</ul>
+
+<h2>Getting started</h2>
+<ul>
+  <li>The plugin starts with the standard World Outliner. At the first start of the editor a notification asks whether to replace it: <b>Replace</b> turns the Modern Outliner on, <b>Keep Native</b> keeps the standard one, <b>Ask Later</b> asks again at the next start.</li>
+  <li>You can switch at any time from <b>LCT Modern Outliner</b> in the <b>Tools</b> menu (section <b>LCT</b>) or with <b>Enable Modern Outliner</b> in the settings. Turning it off brings the standard World Outliner back immediately.</li>
+  <li>Settings: <b>Edit &gt; Editor Preferences &gt; Plugins &gt; LCT Modern Outliner</b>. They are stored per user and per project.</li>
+  <li>Shortcuts can be changed in <b>Edit &gt; Editor Preferences &gt; Keyboard Shortcuts</b>, category <b>LCT Modern Outliner</b>.</li>
+</ul>
+
+<h2>Drag and drop</h2>
+<div class="figure">
+  <svg width="230" height="120" viewBox="0 0 230 120" aria-label="Drop zones of a row">
+    <rect x="10" y="20" width="150" height="80" rx="3" fill="#f4f5f8" stroke="#b9bcc4"/>
+    <rect x="10" y="20" width="150" height="20" fill="#2f6fd6" fill-opacity="0.15"/>
+    <rect x="10" y="40" width="150" height="40" fill="#3c9a3c" fill-opacity="0.15"/>
+    <rect x="10" y="80" width="150" height="20" fill="#2f6fd6" fill-opacity="0.15"/>
+    <line x1="10" y1="40" x2="160" y2="40" stroke="#b9bcc4" stroke-dasharray="3 2"/>
+    <line x1="10" y1="80" x2="160" y2="80" stroke="#b9bcc4" stroke-dasharray="3 2"/>
+    <text x="85" y="34" font-size="10" text-anchor="middle" fill="#1d1f24">above</text>
+    <text x="85" y="64" font-size="10" text-anchor="middle" fill="#1d1f24">into</text>
+    <text x="85" y="94" font-size="10" text-anchor="middle" fill="#1d1f24">below</text>
+    <text x="168" y="34" font-size="9" fill="#5b6070">25 %</text>
+    <text x="168" y="64" font-size="9" fill="#5b6070">50 %</text>
+    <text x="168" y="94" font-size="9" fill="#5b6070">25 %</text>
+  </svg>
+  <div class="legend">
+    <div><b>Above / below</b> (top and bottom quarter of a row): the dragged items become siblings of that row, at that point, under the same parent.</div>
+    <div><b>Into</b> (middle of a row): the dragged items become the last children of that actor or folder.</div>
+    <div><b>Empty area</b> below the rows: the items go to the root of the level, or under the default parent when one is set.</div>
+  </div>
+</div>
+<ul>
+  <li>Attaching keeps the world transform: the child takes the location, rotation and scale (also non-uniform) of the parent into account and does not move on screen.</li>
+  <li>Attaching works only inside the same level. A folder cannot be placed under an actor. The engine refuses to attach a Static actor under a Movable one: the reason is shown in a notification.</li>
+  <li>Hovering a collapsed row during a drag expands it after a short delay (<i>Drag Hover Expand Delay</i>, 0.6 s).</li>
+  <li><b>Sockets</b>: hold <kbd>Shift</kbd> while dropping into an actor that has sockets to choose the socket from a popup (with sockets on several components the component is asked first). Closing the popup cancels the drop. <i>Socket Popup</i> can also show it on every drop, or never.</li>
+  <li><b>Assets</b> dragged from the Content Browser onto a row are placed and attached in the same way.</li>
+  <li><b>Several items</b>: they keep their outliner order. Dropping a selection onto one of its own items moves the other items into it (<i>Drop Onto Selected Item</i>). Selected children of a dragged item become direct children of the target, while unselected children stay with their parent (<i>Selected Children Become Direct Children</i>).</li>
+  <li>Each drop is a single undo step.</li>
+</ul>
+
+<h2>Order</h2>
+<ul>
+  <li>The order is saved in the map, separately for every level and sublevel, so it is the same for everyone who opens the map. <b>Save As</b> keeps it.</li>
+  <li>A map that is only opened is not modified: the order is written only after you reorder or add something.</li>
+  <li><i>Sort Alphabetically</i> shows the items in natural alphabetical order (Actor2 before Actor10), with folders first if <i>Folders First</i> is on. The manual order is still kept up to date and comes back when sorting is turned off.</li>
+</ul>
+
+<h2 class="page-break">Creating empties</h2>
+<p>An empty is an actor with only a scene component, used as a parent or a group. It is Static, and Movable only when its parent is not Static. Every command is in the <b>Create</b> group at the top of the right-click menu.</p>
+<table class="wrap">
+  <tr><th>Command</th><th>Effect</th></tr>
+  <tr><td>Create Empty &middot; <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td><td>A new empty at the root of the level, or as the last child of the default parent. Placed in front of the camera or at the world origin (<i>New Object Placement</i>).</td></tr>
+  <tr><td>Create Empty Child &middot; <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td><td>An empty under each selected actor, at its local origin, as the last child; inside a selected folder, it goes in the folder.</td></tr>
+  <tr><td>Create Empty Parent</td><td>An empty in the place of the topmost selected item, with the selection moved into it. Placed at the world origin, the selection center or the first selected item (<i>Empty Parent Placement</i>).</td></tr>
+  <tr><td>Create Empty Parent Here</td><td>As above, but at the location of the actor selected last (the center of the selection when no actor is selected).</td></tr>
+  <tr><td>Create Empty Rotated Parent Here</td><td>As above, also with the world rotation of the actor selected last, scale 1.</td></tr>
+  <tr><td>Convert Folder to Empty Parent</td><td>Turns each selected folder into an empty with the folder's name and content.</td></tr>
+</table>
+<p>The parent commands have no default shortcut, because <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> already belongs to the editor; you can bind one in the keyboard shortcuts. The actors moved into a new parent always keep their world transform.</p>
+
+<h3>Default parent</h3>
+<p><b>Set as Default Parent</b> on an actor makes it the target of Create Empty, of drops on the empty area of the outliner, of actors placed in the viewport and of a paste with nothing selected. It is per level and lasts for the editor session. <b>Clear Default Parent</b> sends new objects to the root again.</p>
+
+<h2>Editing hierarchies</h2>
+<ul>
+  <li><b>Duplicate</b> (<kbd>Ctrl</kbd>+<kbd>D</kbd>, <kbd>Alt</kbd>+drag in the viewport), <b>Copy</b>, <b>Cut</b> and <b>Delete</b> include every actor attached below the selection. A duplicate appears right below its original, with the same parent and the same child order, and only the copies of the selected items stay selected (<i>Include Children in Edit Operations</i>).</li>
+  <li><b>Duplicate In Place</b>: each copy appears exactly at the world transform of its original, also when grid snapping is on (the editor would otherwise shift it by the grid step), so it can be moved away with no gap to close. A copied hierarchy keeps its layout.</li>
+  <li><b>Paste</b> (<kbd>Ctrl</kbd>+<kbd>V</kbd>) puts the actors right below the selected row, as its siblings, in the level of that row; with nothing selected they go under the default parent or at the end of the root (<i>Paste Below Selection</i>).</li>
+  <li><b>Paste as Child</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) attaches the pasted actors to the selected actor.</li>
+  <li><b>Hide Selected</b> also hides the children, and <b>Show Only Selected</b> keeps the children of the selection visible (<i>Hide Includes Children</i>). The other <kbd>H</kbd> commands are the editor's own.</li>
+  <li>Each operation is a single undo step.</li>
+</ul>
+
+<h2>Blueprints</h2>
+<ul>
+  <li><b>Drag to the Content Browser</b>: drop actors that have children from the outliner onto a Content Browser folder to make one Blueprint for each dragged root actor, named <code>BP_</code> followed by its label. The Blueprint holds the root and everything attached below it: the children become components named after their labels, under a <code>DefaultSceneRoot</code> (a root that is not an empty keeps its own component as the root). The hierarchy in the level is replaced with an instance of the Blueprint, with the same parent, folder, outliner position and world transform (<i>Drag Hierarchy To Content Browser</i>).</li>
+  <li><b>Convert Selection to Blueprint</b> (Blueprints menu of the level editor toolbar) also takes the children of the selected actors, so selecting the parent converts the whole hierarchy. The dialog opens on <b>Harvest Components</b>; another mode can still be picked. Cancelling the dialog leaves the selection as it was (<i>Convert Selection Includes Children</i>).</li>
+  <li><b>Unpack Blueprint</b> (outliner and viewport context menus, <b>Blueprint</b> section) replaces each selected Blueprint instance with real actors, one for each scene component: static meshes, lights and child actors become actors of their own type, other components get an empty actor. Hierarchy and world transforms are kept. Nested Blueprints stay instances. When the Blueprint has graph logic, non-scene components or a native parent class other than Actor, a question lists what will be lost first (<i>Unpack Blueprint</i>).</li>
+  <li>Each operation is a single undo step.</li>
+</ul>
+
+<h2>Columns: eye, deactivate, lock</h2>
+<table class="wrap">
+  <tr><th>Column</th><th>Effect</th></tr>
+  <tr><td>Eye</td><td>Hides the actor in the editor. The state is remembered for each level and sublevel and restored when the map is opened again, also in later sessions. It is kept in a file under the project <code>Saved</code> folder for this user only: the map is never modified (<i>Remember Hidden Actors</i>).</td></tr>
+  <tr><td>Deactivate</td><td>Switches an actor off for the game and the editor. Each effect can be chosen in the <b>Deactivate</b> settings: hidden in game, collision off, tick off, hidden in editor, lights off, auto-activate components off, post process volume off. Reactivating restores the values the actor had. The original values are stored on the actor, so the change is saved in the map and can be undone. Deactivated actors and everything below them are shown in a darker color.</td></tr>
+  <tr><td>Lock</td><td>Makes the actor unpickable in the viewport; it can still be selected from the outliner. Remembered per map in the <code>Saved</code> folder, never written into the map. With <i>Lock Also Prevents Movement</i> the actor cannot be moved either.</td></tr>
+</table>
+<ul>
+  <li>A click acts on the actor and everything below it; <kbd>Alt</kbd>+click acts on the actor alone. The settings <i>Eye And Lock Include Children</i> and <i>Deactivate Includes Children</i> swap the two. A folder always acts on all its content.</li>
+</ul>
+
+<h2>Appearance</h2>
+<ul>
+  <li>Row height, indentation, font size and icon size can be set in the <b>Appearance</b> settings; the defaults are more compact than the standard outliner.</li>
+  <li>Names are colored: blue for Blueprint instances, grey for actors hidden in game, dark for deactivated actors (in this order of priority). Selected rows keep the normal text color. Each color can be changed or turned off.</li>
+  <li>Blueprint instances have an arrow at the right end of the row that opens the Blueprint editor (<i>Show Open Blueprint Arrow</i>).</li>
+  <li>Selecting a parent draws the selection outline around all its children in the viewport, without selecting them (<i>Outline Children Of Selection</i>).</li>
+</ul>
+
+<h2 class="page-break">Settings</h2>
+<p><b>Edit &gt; Editor Preferences &gt; Plugins &gt; LCT Modern Outliner</b>. Every option has a tooltip that explains what changes when it is on or off.</p>
+<table class="wrap">
+  <tr><th>Section</th><th>Options</th></tr>
+  <tr><td>General</td><td>Enable Modern Outliner, Ask To Replace On Startup</td></tr>
+  <tr><td>Appearance</td><td>Row Height, Indent Width, Font Size, Icon Size, Hover Highlight, Color Blueprint Instances, Grey Out Hidden In Game, Darken Deactivated (with their colors), Show Open Blueprint Arrow, Outline Children Of Selection, Sort Alphabetically, Folders First</td></tr>
+  <tr><td>Create</td><td>New Object Placement, Empty Parent Placement</td></tr>
+  <tr><td>Edit</td><td>Include Children in Edit Operations, Duplicate In Place, Paste Below Selection, Hide Includes Children, Eye And Lock Include Children, Lock Also Prevents Movement, Deactivate Includes Children</td></tr>
+  <tr><td>Blueprint</td><td>Convert Selection Includes Children, Drag Hierarchy To Content Browser, Unpack Blueprint</td></tr>
+  <tr><td>Deactivate</td><td>Hide In Game, Disable Collision, Disable Tick, Hide In Editor, Disable Lights, Disable Auto Activate, Disable Post Process</td></tr>
+  <tr><td>Interaction</td><td>Drag Hover Expand Delay, Socket Popup, Drop Onto Selected Item, Selected Children Become Direct Children</td></tr>
+  <tr><td>Visibility</td><td>Remember Hidden Actors</td></tr>
+</table>
+
+<h2>Known limitations</h2>
+<ul>
+  <li>Attaching works only between actors of the same level. The editor duplicates into the current level: a copy that lands in another level than its parent is not attached.</li>
+  <li>Lock on Nanite meshes: the click does not select the actor, but it does not reach the object behind it either.</li>
+  <li>Deactivation does not stop Blueprint logic that runs in BeginPlay or on timers. Turning off a static light makes the built lighting outdated; navigation and reflection captures update after the next build. After an undo, auto-activate components do not restart by themselves.</li>
+  <li>The children outline is drawn for each mesh and does not cover lights. After a construction script runs it can take half a second to come back.</li>
+  <li>With <i>Lock Also Prevents Movement</i> on, unlocking the movement of a locked actor by hand locks it again within half a second.</li>
+  <li>An actor that was already hidden before its level was first remembered is stored only after it is shown or hidden once.</li>
+  <li>The <b>Create Blueprint...</b> entry of the viewport context menu bypasses the editor command, so it does not include the children: use the outliner selection with Convert Selection to Blueprint, or the drag to the Content Browser.</li>
+  <li>The Blueprint asset made by a drag to the Content Browser is created outside the undo: undo brings the hierarchy back, but the asset stays.</li>
+  <li>World Partition maps and external actors have not been tested extensively.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<table class="wrap">
+  <tr><th>Problem</th><th>Solution</th></tr>
+  <tr><td>The standard outliner is still shown</td><td>Turn on <b>Enable Modern Outliner</b> in the settings or use <b>LCT Modern Outliner</b> in the <b>Tools</b> menu (section <b>LCT</b>).</td></tr>
+  <tr><td>A drop onto an actor is refused</td><td>Read the notification: usually the actors are in different levels, or a Static actor is dropped under a Movable one. Change the mobility of the child, or of the parent, and try again.</td></tr>
+  <tr><td>Children are not copied or deleted with their parent</td><td>Check <i>Include Children in Edit Operations</i>.</td></tr>
+  <tr><td>The order is lost when reopening a map</td><td>Save the level after reordering: the order is stored in the map.</td></tr>
+  <tr><td>A shortcut conflicts with another tool</td><td>Change it in <b>Keyboard Shortcuts</b>, category <b>LCT Modern Outliner</b>.</td></tr>
+</table>
+
+<h2>License</h2>
+<p>Commercial license, granted upon payment (see <code>LICENSE.txt</code> in the plugin folder). A credit is not required; a mention such as <i>LCT Modern Outliner by LudiCrows Tech</i> in your credits is appreciated. Redistribution of the plugin or its source code is not allowed without written permission.</p>
+
+<footer>LCT Modern Outliner 1.01.01 &middot; Copyright &copy; 2026 LudiCrows Tech. All rights reserved.</footer>
+</body>
+</html>
