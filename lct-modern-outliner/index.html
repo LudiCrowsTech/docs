@@ -52,7 +52,7 @@
   <div>
     <h1>LCT Modern Outliner</h1>
     <p class="sub">A free-order hierarchy for the Unreal Engine World Outliner, with real parenting by drag and drop.</p>
-    <p class="meta">Version 1.01.01 &middot; Unreal Engine 5.8 and 5.9 &middot; Windows 64-bit &middot; LudiCrows Tech</p>
+    <p class="meta">Version 1.02.01 &middot; Unreal Engine 5.8 and 5.9 &middot; Windows 64-bit &middot; LudiCrows Tech</p>
   </div>
 </div>
 
@@ -64,6 +64,7 @@
   <li>Empty actors as parents and groups, created in one click.</li>
   <li>Duplicate, copy, cut, paste, delete and hide that act on whole hierarchies; duplicates appear in place.</li>
   <li>Blueprints from whole hierarchies, by drag and drop onto the Content Browser, and Blueprint instances unpacked back into actors.</li>
+  <li>One collapsible section for each loaded level, with headers that stay pinned while you scroll.</li>
   <li>Eye, deactivate and lock columns, remembered per map without touching the map file.</li>
   <li>Compact rows, colored Blueprint instances and a selection outline that covers the children.</li>
 </ul>
@@ -108,7 +109,7 @@
 </div>
 <ul>
   <li>Attaching keeps the world transform: the child takes the location, rotation and scale (also non-uniform) of the parent into account and does not move on screen.</li>
-  <li>Attaching works only inside the same level. A folder cannot be placed under an actor. The engine refuses to attach a Static actor under a Movable one: the reason is shown in a notification.</li>
+  <li>Attaching works only inside the same level: with <a href="#levels">level sections</a>, actors dropped on another level are moved to it first. A folder cannot be placed under an actor. The engine refuses to attach a Static actor under a Movable one: the reason is shown in a notification.</li>
   <li>Hovering a collapsed row during a drag expands it after a short delay (<i>Drag Hover Expand Delay</i>, 0.6 s).</li>
   <li><b>Sockets</b>: hold <kbd>Shift</kbd> while dropping into an actor that has sockets to choose the socket from a popup (with sockets on several components the component is asked first). Closing the popup cancels the drop. <i>Socket Popup</i> can also show it on every drop, or never.</li>
   <li><b>Assets</b> dragged from the Content Browser onto a row are placed and attached in the same way.</li>
@@ -157,6 +158,16 @@
   <li>Each operation is a single undo step.</li>
 </ul>
 
+<h2 id="levels">Levels</h2>
+<p>When a streaming sublevel is loaded next to the persistent level, each loaded level becomes a collapsible section: a header row with the actors and folders of that level under it, in the order of the Levels window (<i>Level Sections</i>). With a single loaded level the outliner has no sections.</p>
+<ul>
+  <li><b>Header</b>: shows the name of the level, its number of actors, the eye (level visibility) and the lock (level lock). The right-click menu has <b>Make Current</b>, <b>Save</b>, <b>Unload</b> and <b>Select All Actors</b>. Unloading a level with unsaved changes asks to save it first; the persistent level and locked levels cannot be unloaded.</li>
+  <li><b>Current level</b>: the level where new actors are made. Its header has a different color and a thin frame encloses its section (<i>Frame Current Level</i>). Double-click a header to make its level current.</li>
+  <li><b>Moving actors to another level</b>: drop them on the header of that level, or above, below or into one of its items. The children move with them, in a single undo step.</li>
+  <li><b>Sticky headers</b>: while you scroll, the level headers stay pinned at the top. <i>Sticky Level Headers</i> pins the headers of all the levels above (default, up to <i>Max Sticky Level Headers</i>), only the one of the level you are in, or none. Click a pinned header to scroll to that level.</li>
+  <li>The collapsed sections are remembered for each map in the project <code>Saved</code> folder, for this user only.</li>
+</ul>
+
 <h2>Columns: eye, deactivate, lock</h2>
 <table class="wrap">
   <tr><th>Column</th><th>Effect</th></tr>
@@ -176,7 +187,7 @@
   <li>Selecting a parent draws the selection outline around all its children in the viewport, without selecting them (<i>Outline Children Of Selection</i>).</li>
 </ul>
 
-<h2 class="page-break">Settings</h2>
+<h2>Settings</h2>
 <p><b>Edit &gt; Editor Preferences &gt; Plugins &gt; LCT Modern Outliner</b>. Every option has a tooltip that explains what changes when it is on or off.</p>
 <table class="wrap">
   <tr><th>Section</th><th>Options</th></tr>
@@ -188,6 +199,7 @@
   <tr><td>Deactivate</td><td>Hide In Game, Disable Collision, Disable Tick, Hide In Editor, Disable Lights, Disable Auto Activate, Disable Post Process</td></tr>
   <tr><td>Interaction</td><td>Drag Hover Expand Delay, Socket Popup, Drop Onto Selected Item, Selected Children Become Direct Children</td></tr>
   <tr><td>Visibility</td><td>Remember Hidden Actors</td></tr>
+  <tr><td>Levels</td><td>Level Sections, Show Actor Count On Headers, Frame Current Level (with the colors of the headers and of the frame), Sticky Level Headers, Max Sticky Level Headers</td></tr>
 </table>
 
 <h2>Known limitations</h2>
@@ -200,6 +212,9 @@
   <li>An actor that was already hidden before its level was first remembered is stored only after it is shown or hidden once.</li>
   <li>The <b>Create Blueprint...</b> entry of the viewport context menu bypasses the editor command, so it does not include the children: use the outliner selection with Convert Selection to Blueprint, or the drag to the Content Browser.</li>
   <li>The Blueprint asset made by a drag to the Content Browser is created outside the undo: undo brings the hierarchy back, but the asset stays.</li>
+  <li>Level sections are not available on World Partition maps, and the content of Level Instances is shown as in the standard outliner.</li>
+  <li>Outliner folders belong to the whole world: renaming or deleting a folder in one section also affects the folder with the same path in the other sections. Folders cannot be moved to another level.</li>
+  <li>The <b>Stack Hierarchy Headers</b> option of the standard outliner has no effect.</li>
   <li>World Partition maps and external actors have not been tested extensively.</li>
 </ul>
 
@@ -216,6 +231,6 @@
 <h2>License</h2>
 <p>Commercial license, granted upon payment (see <code>LICENSE.txt</code> in the plugin folder). A credit is not required; a mention such as <i>LCT Modern Outliner by LudiCrows Tech</i> in your credits is appreciated. Redistribution of the plugin or its source code is not allowed without written permission.</p>
 
-<footer>LCT Modern Outliner 1.01.01 &middot; Copyright &copy; 2026 LudiCrows Tech. All rights reserved.</footer>
+<footer>LCT Modern Outliner 1.02.01 &middot; Copyright &copy; 2026 LudiCrows Tech. All rights reserved.</footer>
 </body>
 </html>
